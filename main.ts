@@ -14,7 +14,13 @@ const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const JOKE =
   'The office printer only jams when the document is urgent, which is how I learned it has a better sense of timing than my manager.';
 
-if (JOKE.length >= 200 || JOKE.split('.').length - 1 !== 1 || /\n/.test(JOKE)) {
+if (
+  JOKE.length >= 200 ||
+  JOKE.split('.').length - 1 !== 1 ||
+  /[!?\n]/.test(JOKE) ||
+  JOKE.trim() !== JOKE ||
+  !JOKE.endsWith('.')
+) {
   console.error('entry must be exactly one sentence under 200 characters');
   process.exit(1);
 }
